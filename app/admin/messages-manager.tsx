@@ -208,12 +208,19 @@ export default function MessagesManager() {
     try {
       const supabase = createClient();
 
-      const { error: deleteError } = await supabase
+      const { data: deletedRows, error: deleteError } = await supabase
         .from("contact_messages")
         .delete()
-        .eq("id", messageId);
+        .eq("id", messageId)
+        .select("id");
 
       if (deleteError) throw deleteError;
+
+      if (!deletedRows || deletedRows.length === 0) {
+        throw new Error(
+          "Message was not deleted from the database. Check admin permissions.",
+        );
+      }
 
       setMessages((previous) =>
         previous.filter((message) => message.id !== messageId),
