@@ -16,6 +16,7 @@ import {
   MessageCircle,
   Phone,
   Sparkles,
+  LockKeyhole,
 } from "lucide-react";
 
 import { personalInfo } from "@/lib/site-data";
@@ -27,7 +28,6 @@ export default function Footer() {
 
   const currentYear = new Date().getFullYear();
 
-  // Handle Footer section navigation
   const handleSectionNavigation = (
     event: MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -35,8 +35,6 @@ export default function Footer() {
     const [targetPath, hash] = href.split("#");
 
     if (!hash) return;
-
-    // Only handle direct scrolling on the same page
     if (pathname !== (targetPath || "/")) return;
 
     const target = document.getElementById(hash);
@@ -45,10 +43,8 @@ export default function Footer() {
 
     event.preventDefault();
 
-    // Update browser URL
     window.history.pushState(null, "", href);
 
-    // Smooth scroll to section
     target.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -80,6 +76,7 @@ export default function Footer() {
       faq: "FAQ",
       whyMe: "Why Work With Me",
       meeting: "Book a Meeting",
+      admin: "Admin Login",
       location: "Dhaka, Bangladesh",
       rights: "All rights reserved.",
       madeWith: "Designed & developed with",
@@ -110,6 +107,7 @@ export default function Footer() {
       faq: "প্রশ্নোত্তর",
       whyMe: "আমার সাথে কেন কাজ করবেন",
       meeting: "মিটিং বুক করুন",
+      admin: "অ্যাডমিন লগইন",
       location: "ঢাকা, বাংলাদেশ",
       rights: "সর্বস্বত্ব সংরক্ষিত।",
       madeWith: "তৈরি করা হয়েছে",
@@ -119,7 +117,6 @@ export default function Footer() {
 
   const t = content[language];
 
-  // Main navigation links
   const exploreLinks = [
     { label: t.home, href: "/#home" },
     { label: t.about, href: "/#about" },
@@ -129,7 +126,6 @@ export default function Footer() {
     { label: t.contact, href: "/#contact" },
   ];
 
-  // Additional navigation links
   const moreLinks = [
     { label: t.journey, href: "/journey" },
     { label: t.whyMe, href: "/why-work-with-me" },
@@ -138,7 +134,6 @@ export default function Footer() {
     { label: t.meeting, href: "/book-meeting" },
   ];
 
-  // Social media links
   const socialLinks = [
     {
       label: "GitHub",
@@ -169,15 +164,15 @@ export default function Footer() {
 
       <div className="site-container relative">
         {/* CTA Section */}
-        <div className="relative py-16 sm:py-20">
-          <div className="relative overflow-hidden rounded-2xl border border-[#10B981]/20 bg-gradient-to-br from-[#102923] via-[#0C241E] to-[#102923] px-6 py-12 sm:px-10 sm:py-14 lg:px-14">
+        <div className="relative py-12 sm:py-14">
+          <div className="relative overflow-hidden rounded-2xl border border-[#10B981]/20 bg-gradient-to-br from-[#102923] via-[#0C241E] to-[#102923] px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
             <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#10B981]/10 blur-[90px]" />
 
             <div className="pointer-events-none absolute -bottom-28 left-1/3 h-60 w-60 rounded-full bg-[#34D399]/[0.07] blur-[80px]" />
 
-            <div className="relative flex flex-col justify-between gap-9 lg:flex-row lg:items-center">
+            <div className="relative flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#34D399]/20 bg-[#10B981]/10 px-3 py-2">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#34D399]/20 bg-[#10B981]/10 px-3 py-2">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-60" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
@@ -196,7 +191,7 @@ export default function Footer() {
                   </span>
                 </h2>
 
-                <p className="mt-5 max-w-xl text-sm leading-7 text-[#A7BDB5] sm:text-base">
+                <p className="mt-4 max-w-xl text-sm leading-7 text-[#A7BDB5] sm:text-base">
                   {t.ctaDescription}
                 </p>
               </div>
@@ -204,7 +199,7 @@ export default function Footer() {
               <div className="shrink-0">
                 <Link
                   href="/book-meeting"
-                  className="group inline-flex items-center gap-3 rounded-xl bg-[#10B981] px-6 py-4 text-sm font-bold text-[#071A17] shadow-lg shadow-[#10B981]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#34D399] hover:shadow-[#10B981]/20"
+                  className="group inline-flex items-center gap-3 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#071A17] shadow-lg shadow-[#10B981]/10 transition-all duration-300 hover:-translate-y-1 hover:bg-[#34D399] hover:shadow-[#10B981]/20"
                 >
                   {t.startProject}
 
@@ -218,7 +213,7 @@ export default function Footer() {
         </div>
 
         {/* Main Footer */}
-        <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-5">
             <Link
@@ -242,12 +237,12 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="mt-6 max-w-md text-sm leading-8 text-[#A7BDB5]">
+            <p className="mt-5 max-w-md text-sm leading-7 text-[#A7BDB5]">
               {t.brandDescription}
             </p>
 
             {/* Social Links */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
 
@@ -270,10 +265,9 @@ export default function Footer() {
               })}
             </div>
 
-            {/* Small Tech Label */}
-            <div className="mt-8 flex items-center gap-2 text-xs text-[#6F9184]">
+            {/* Tech Label */}
+            <div className="mt-6 flex items-center gap-2 text-xs text-[#6F9184]">
               <Code2 size={15} className="text-[#34D399]" />
-
               <span>Building for the web, one idea at a time.</span>
             </div>
           </div>
@@ -282,7 +276,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <FooterHeading>{t.explore}</FooterHeading>
 
-            <div className="mt-6 flex flex-col gap-4">
+            <div className="mt-5 flex flex-col gap-3">
               {exploreLinks.map((link) => (
                 <FooterLink
                   key={link.href}
@@ -297,10 +291,23 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <FooterHeading>{t.more}</FooterHeading>
 
-            <div className="mt-6 flex flex-col gap-4">
+            <div className="mt-5 flex flex-col gap-3">
               {moreLinks.map((link) => (
                 <FooterLink key={link.href} {...link} />
               ))}
+
+              {/* Admin Login */}
+              <Link
+                href="/admin"
+                className="group mt-2 inline-flex w-fit items-center gap-2 text-sm font-medium text-[#6F9184] transition-colors duration-300 hover:text-[#34D399]"
+              >
+                <LockKeyhole
+                  size={14}
+                  className="text-[#34D399] transition-transform duration-300 group-hover:scale-110"
+                />
+
+                {t.admin}
+              </Link>
             </div>
           </div>
 
@@ -308,7 +315,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-3">
             <FooterHeading>{t.contactTitle}</FooterHeading>
 
-            <div className="mt-6 flex flex-col gap-5">
+            <div className="mt-5 flex flex-col gap-4">
               <ContactItem
                 icon={<Mail size={17} />}
                 href={`mailto:${personalInfo.email}`}
@@ -334,7 +341,7 @@ export default function Footer() {
 
             <Link
               href="/book-meeting"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] transition-colors hover:text-[#ECFDF5]"
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] transition-colors hover:text-[#ECFDF5]"
             >
               {t.meeting}
 
@@ -347,8 +354,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Footer */}
-        <div className="border-t border-[#24443A] py-7">
-          <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
+        <div className="border-t border-[#24443A] py-6">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-center text-xs leading-6 text-[#7F9B90] sm:text-left">
               © {currentYear} Abdullah Al Misbah. {t.rights}
             </p>

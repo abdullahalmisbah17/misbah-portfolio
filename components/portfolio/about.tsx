@@ -134,10 +134,8 @@ type AboutProfile = {
   full_name: string | null;
   professional_title: string | null;
   profile_image: string | null;
-
   about_description_en: string | null;
   about_description_bn: string | null;
-
   about_second_description_en: string | null;
   about_second_description_bn: string | null;
 };
@@ -182,7 +180,6 @@ export default function About() {
   const data = content[language];
 
   const [profile, setProfile] = useState<AboutProfile | null>(null);
-
   const [services, setServices] = useState<AboutService[]>([]);
 
   // ============================================
@@ -199,14 +196,14 @@ export default function About() {
         .from("profiles")
         .select(
           `
-            full_name,
-            professional_title,
-            profile_image,
-            about_description_en,
-            about_description_bn,
-            about_second_description_en,
-            about_second_description_bn
-          `,
+          full_name,
+          professional_title,
+          profile_image,
+          about_description_en,
+          about_description_bn,
+          about_second_description_en,
+          about_second_description_bn
+        `,
         )
         .eq("is_published", true)
         .order("created_at", { ascending: true })
@@ -224,8 +221,6 @@ export default function About() {
     };
 
     fetchProfile();
-
-    // REALTIME PROFILE UPDATES
 
     const channel = supabase
       .channel("about-profile-updates")
@@ -262,15 +257,15 @@ export default function About() {
         .from("about_services")
         .select(
           `
-            id,
-            title_en,
-            title_bn,
-            description_en,
-            description_bn,
-            icon,
-            sort_order,
-            is_published
-          `,
+          id,
+          title_en,
+          title_bn,
+          description_en,
+          description_bn,
+          icon,
+          sort_order,
+          is_published
+        `,
         )
         .eq("is_published", true)
         .order("sort_order", { ascending: true })
@@ -287,8 +282,6 @@ export default function About() {
     };
 
     fetchServices();
-
-    // REALTIME ABOUT SERVICES UPDATES
 
     const channel = supabase
       .channel("about-services-updates")
@@ -371,10 +364,14 @@ export default function About() {
     ? `${profile.full_name} - ${data.imageLabel}`
     : "Misbah in a web development workspace";
 
+  // ============================================
+  // RENDER
+  // ============================================
+
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#071A17] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#071A17] py-14 sm:py-16"
     >
       {/* Background Glow */}
 
@@ -383,16 +380,14 @@ export default function About() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#10B981]/10 blur-[120px]" />
 
       <div className="container relative mx-auto max-w-7xl px-5 sm:px-8">
-        {/* ================================== */}
         {/* SECTION HEADING */}
-        {/* ================================== */}
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className="mb-14 text-center"
+          className="mb-10 text-center"
         >
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#10B981]/20 bg-[#102923] px-4 py-2 text-xs font-semibold tracking-[0.2em] text-[#34D399]">
             <span className="h-2 w-2 rounded-full bg-[#10B981]" />
@@ -405,11 +400,9 @@ export default function About() {
           </h2>
         </motion.div>
 
-        {/* ================================== */}
         {/* MAIN ABOUT CONTENT */}
-        {/* ================================== */}
 
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           {/* PROFILE IMAGE */}
 
           <motion.div
@@ -469,17 +462,17 @@ export default function About() {
               </span>
             </h3>
 
-            <p className="mt-7 whitespace-pre-line text-base leading-8 text-[#A7BDB5]">
+            <p className="mt-6 whitespace-pre-line text-base leading-8 text-[#A7BDB5]">
               {aboutDescription}
             </p>
 
-            <p className="mt-5 whitespace-pre-line text-base leading-8 text-[#A7BDB5]">
+            <p className="mt-4 whitespace-pre-line text-base leading-8 text-[#A7BDB5]">
               {aboutSecondDescription}
             </p>
 
             {/* BUTTONS */}
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap gap-4">
               <Link
                 href="#contact"
                 className="group inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#071A17] transition-all duration-300 hover:-translate-y-1 hover:bg-[#34D399]"
@@ -502,18 +495,16 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* ================================== */}
         {/* WHAT I DO - DYNAMIC SERVICES */}
-        {/* ================================== */}
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6 }}
-          className="mt-28"
+          className="mt-16"
         >
-          <div className="mb-10 text-center">
+          <div className="mb-8 text-center">
             <h3 className="text-2xl font-bold text-[#ECFDF5] sm:text-3xl">
               {language === "en" ? "What I Do" : "আমি যা করি"}
               <span className="text-[#10B981]">.</span>
@@ -553,16 +544,14 @@ export default function About() {
           </div>
         </motion.div>
 
-        {/* ================================== */}
         {/* DEVELOPMENT APPROACH */}
-        {/* ================================== */}
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mt-20 rounded-3xl border border-[#24443A] bg-gradient-to-br from-[#102923] to-[#071A17] p-7 sm:p-10"
+          className="mt-14 rounded-3xl border border-[#24443A] bg-gradient-to-br from-[#102923] to-[#071A17] p-7 sm:p-10"
         >
           <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
             <div>

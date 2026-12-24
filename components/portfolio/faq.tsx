@@ -1,25 +1,26 @@
-/* eslint-disable @next/next/no-html-link-for-pages */
-
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronDown,
   CircleHelp,
   MessageCircle,
   ArrowUpRight,
+  CalendarDays,
+  Sparkles,
 } from "lucide-react";
 
 import { useLanguage } from "./language-provider";
 
 const content = {
   en: {
-    label: "GOT QUESTIONS?",
+    label: "EVERYTHING YOU NEED TO KNOW",
     title: "Frequently Asked",
-    highlight: "Questions",
+    highlight: "Questions.",
     description:
-      "Here are some common questions about my services, workflow, and development process.",
+      "Curious about my services, technologies, or workflow? Here are answers to some common questions.",
     faqs: [
       {
         question: "What technologies do you work with?",
@@ -55,14 +56,15 @@ const content = {
     bottomTitle: "Still have questions?",
     bottomDescription:
       "Let's discuss your idea and find the right solution for your project.",
-    cta: "Ask Me Anything",
+    cta: "Contact Me",
+    meeting: "Book a Meeting",
   },
   bn: {
-    label: "আপনার কি কোনো প্রশ্ন আছে?",
+    label: "আপনার যা জানা প্রয়োজন",
     title: "সাধারণ কিছু",
-    highlight: "প্রশ্ন ও উত্তর",
+    highlight: "প্রশ্ন ও উত্তর।",
     description:
-      "আমার সার্ভিস, কাজের পদ্ধতি এবং ডেভেলপমেন্ট সম্পর্কে কিছু সাধারণ প্রশ্নের উত্তর এখানে দেওয়া হয়েছে।",
+      "আমার সার্ভিস, প্রযুক্তি এবং কাজের পদ্ধতি সম্পর্কে কিছু সাধারণ প্রশ্নের উত্তর এখানে দেওয়া হয়েছে।",
     faqs: [
       {
         question: "আপনি কোন কোন Technology ব্যবহার করেন?",
@@ -98,7 +100,8 @@ const content = {
     bottomTitle: "এখনো কি কোনো প্রশ্ন আছে?",
     bottomDescription:
       "আপনার ধারণা নিয়ে আলোচনা করি এবং Project-এর জন্য উপযুক্ত সমাধান খুঁজে বের করি।",
-    cta: "আমাকে প্রশ্ন করুন",
+    cta: "যোগাযোগ করুন",
+    meeting: "মিটিং বুক করুন",
   },
 };
 
@@ -107,10 +110,6 @@ export default function FAQ() {
   const t = content[language];
 
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [language]);
 
   const toggleFAQ = (index: number) => {
     setActiveIndex((current) => (current === index ? null : index));
@@ -121,93 +120,136 @@ export default function FAQ() {
       id="faq"
       className="section-padding relative overflow-hidden bg-[#071A17] text-[#ECFDF5]"
     >
-      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-emerald-500/5 blur-[120px]" />
+      {/* Background glow */}
+      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-[120px]" />
+
+      <div className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full bg-emerald-500/5 blur-[120px]" />
 
       <div className="site-container relative z-10">
-        {/* Heading */}
+        {/* ================= HEADING ================= */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-14 max-w-2xl text-center"
+          className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
         >
-          <span className="section-label">{t.label}</span>
+          <span className="section-label inline-flex items-center gap-2">
+            <Sparkles size={15} />
+            {t.label}
+          </span>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+          <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
             {t.title} <span className="gradient-text">{t.highlight}</span>
-          </h2>
+          </h1>
 
-          <p className="mt-5 text-sm leading-7 text-[#A7BDB5] sm:text-base">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#A7BDB5] sm:text-base">
             {t.description}
           </p>
         </motion.div>
 
-        {/* FAQ Accordion */}
+        {/* ================= FAQ ACCORDION ================= */}
+
         <div className="mx-auto max-w-3xl space-y-4">
           {t.faqs.map((faq, index) => {
             const isOpen = activeIndex === index;
             const answerId = `faq-answer-${index}`;
+            const questionId = `faq-question-${index}`;
 
             return (
               <motion.div
-                key={faq.question}
+                key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{
                   duration: 0.4,
-                  delay: index * 0.05,
+                  delay: index * 0.06,
                 }}
-                className={`overflow-hidden border transition-all duration-300 ${
+                className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
-                    ? "border-emerald-500/50 bg-[#102923]"
-                    : "border-[#24443A] bg-[#102923]/70 hover:border-emerald-500/30"
+                    ? "border-emerald-500/50 bg-[#102923] shadow-[0_0_30px_rgba(16,185,129,0.08)]"
+                    : "border-[#24443A] bg-[#102923]/60 hover:border-emerald-500/30 hover:bg-[#102923]"
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  aria-expanded={isOpen}
-                  aria-controls={answerId}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
-                >
-                  <span className="flex min-w-0 items-center gap-4">
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center text-xs font-bold transition-colors ${
-                        isOpen
-                          ? "bg-emerald-500 text-[#071A17]"
-                          : "bg-[#183D32] text-emerald-400"
+                {/* Question */}
+
+                <h2>
+                  <button
+                    id={questionId}
+                    type="button"
+                    onClick={() => toggleFAQ(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    className="flex w-full items-center justify-between gap-4 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-emerald-400 sm:p-6"
+                  >
+                    <span className="flex min-w-0 items-center gap-3 sm:gap-4">
+                      {/* Number */}
+
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-all duration-300 sm:h-11 sm:w-11 ${
+                          isOpen
+                            ? "bg-emerald-500 text-[#071A17]"
+                            : "bg-[#183D32] text-emerald-400"
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      {/* Question text */}
+
+                      <span
+                        className={`text-sm font-semibold leading-6 transition-colors sm:text-base ${
+                          isOpen ? "text-emerald-400" : "text-[#ECFDF5]"
+                        }`}
+                      >
+                        {faq.question}
+                      </span>
+                    </span>
+
+                    {/* Arrow */}
+
+                    <ChevronDown
+                      size={20}
+                      className={`shrink-0 text-emerald-400 transition-transform duration-300 ${
+                        isOpen ? "rotate-180" : ""
                       }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                    />
+                  </button>
+                </h2>
 
-                    <span className="text-sm font-semibold leading-6 text-[#ECFDF5] sm:text-base">
-                      {faq.question}
-                    </span>
-                  </span>
-
-                  <ChevronDown
-                    size={20}
-                    className={`shrink-0 text-emerald-400 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                {/* Answer */}
 
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       id={answerId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      role="region"
+                      aria-labelledby={questionId}
+                      initial={{
+                        height: 0,
+                        opacity: 0,
+                      }}
+                      animate={{
+                        height: "auto",
+                        opacity: 1,
+                      }}
+                      exit={{
+                        height: 0,
+                        opacity: 0,
+                      }}
+                      transition={{
+                        duration: 0.3,
+                        ease: "easeInOut",
+                      }}
+                      className="overflow-hidden"
                     >
-                      <p className="border-t border-[#24443A] px-5 pb-6 pt-5 pl-[4.5rem] text-sm leading-7 text-[#A7BDB5] sm:px-6 sm:pl-[5.5rem]">
-                        {faq.answer}
-                      </p>
+                      <div className="mx-4 border-t border-[#24443A] sm:mx-6">
+                        <p className="py-5 pl-0 text-sm leading-7 text-[#A7BDB5] sm:pl-[3.75rem]">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -216,34 +258,63 @@ export default function FAQ() {
           })}
         </div>
 
-        {/* Bottom CTA */}
+        {/* ================= BOTTOM CTA ================= */}
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mt-14 max-w-3xl border border-emerald-500/20 bg-[#102923] p-7 text-center sm:p-9"
+          className="relative mx-auto mt-12 max-w-3xl overflow-hidden rounded-3xl border border-emerald-500/20 bg-[#102923] p-7 text-center sm:mt-16 sm:p-12"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
-            <CircleHelp size={25} />
+          {/* Decorative glow */}
+
+          <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-emerald-500/10 blur-[80px]" />
+
+          <div className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-emerald-500/10 blur-[80px]" />
+
+          <div className="relative z-10">
+            {/* Icon */}
+
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+              <CircleHelp size={28} />
+            </div>
+
+            <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#ECFDF5] sm:text-3xl">
+              {t.bottomTitle}
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#A7BDB5] sm:text-base">
+              {t.bottomDescription}
+            </p>
+
+            {/* Buttons */}
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/#contact"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-[#071A17] transition-all duration-300 hover:-translate-y-1 hover:bg-emerald-400"
+              >
+                <MessageCircle size={17} />
+
+                {t.cta}
+
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+
+              <Link
+                href="/book-meeting"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#315348] bg-[#183D32]/50 px-5 py-3 text-sm font-semibold text-[#ECFDF5] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:text-emerald-400"
+              >
+                <CalendarDays size={17} />
+
+                {t.meeting}
+              </Link>
+            </div>
           </div>
-
-          <h3 className="mt-5 text-xl font-bold text-[#ECFDF5]">
-            {t.bottomTitle}
-          </h3>
-
-          <p className="mt-3 text-sm leading-7 text-[#A7BDB5]">
-            {t.bottomDescription}
-          </p>
-
-          <a
-            href="/#contact"
-            className="mt-6 inline-flex items-center gap-2 bg-emerald-500 px-6 py-3 text-sm font-semibold text-[#071A17] transition-colors hover:bg-emerald-400"
-          >
-            <MessageCircle size={17} />
-            {t.cta}
-            <ArrowUpRight size={17} />
-          </a>
         </motion.div>
       </div>
     </section>

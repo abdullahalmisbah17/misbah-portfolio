@@ -160,35 +160,38 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="section-padding relative overflow-hidden bg-[#102923]/40"
+      className="relative overflow-hidden bg-[#102923]/40 pt-10 pb-14 sm:pt-12 sm:pb-16"
     >
       {/* Background Decoration */}
+
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#10B981]/5 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#10B981]/5 blur-[120px]" />
 
       <div className="site-container relative z-10">
         {/* Section Heading */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-16 max-w-2xl text-center"
+          className="mx-auto mb-10 max-w-2xl text-center sm:mb-12"
         >
           <span className="section-label">{t.label}</span>
 
-          <h2 className="mt-5 text-3xl font-bold text-[#ECFDF5] sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold text-[#ECFDF5] sm:text-4xl md:text-5xl">
             {t.title}
             <span className="gradient-text">.</span>
           </h2>
 
-          <p className="mt-5 text-sm leading-8 text-[#A7BDB5] sm:text-base">
+          <p className="mt-4 text-sm leading-7 text-[#A7BDB5] sm:text-base">
             {t.subtitle}
           </p>
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {t.services.map((service, index) => {
             const Icon = service.icon;
 
@@ -203,65 +206,72 @@ export default function Services() {
                   delay: index * 0.12,
                 }}
                 whileHover={{ y: -7 }}
-                className="group relative overflow-hidden border border-[#24443A] bg-[#071A17]/80 p-7 transition-all duration-300 hover:border-[#10B981]/70 sm:p-9"
+                className="group relative overflow-hidden border border-[#24443A] bg-[#071A17]/80 p-6 transition-all duration-300 hover:border-[#10B981]/70 sm:p-7"
               >
                 {/* Hover Background */}
+
                 <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#10B981]/0 blur-3xl transition-all duration-500 group-hover:bg-[#10B981]/10" />
 
                 <div className="relative z-10">
                   {/* Top Row */}
+
                   <div className="flex items-center justify-between">
                     <motion.div
                       whileHover={{ rotate: -8, scale: 1.1 }}
                       transition={{ duration: 0.3 }}
-                      className="flex h-14 w-14 items-center justify-center border border-[#10B981]/40 bg-[#183D32] text-[#34D399] transition-colors duration-300 group-hover:bg-[#10B981] group-hover:text-[#071A17]"
+                      className="flex h-12 w-12 items-center justify-center border border-[#10B981]/40 bg-[#183D32] text-[#34D399] transition-colors duration-300 group-hover:bg-[#10B981] group-hover:text-[#071A17]"
                     >
-                      <Icon size={27} strokeWidth={1.6} />
+                      <Icon size={24} strokeWidth={1.6} />
                     </motion.div>
 
-                    <span className="text-4xl font-bold text-[#34D399]/10">
+                    <span className="text-3xl font-bold text-[#34D399]/10">
                       {service.number}
                     </span>
                   </div>
 
                   {/* Service Tag */}
-                  <div className="mt-7 flex items-center gap-2">
-                    <Sparkles size={14} className="text-[#34D399]" />
+
+                  <div className="mt-5 flex items-center gap-2">
+                    <Sparkles size={13} className="text-[#34D399]" />
                     <span className="text-xs font-medium tracking-wide text-[#34D399]">
                       {service.tag}
                     </span>
                   </div>
 
                   {/* Title */}
+
                   <h3 className="mt-3 text-xl font-bold text-[#ECFDF5] transition-colors duration-300 group-hover:text-[#34D399] sm:text-2xl">
                     {service.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="mt-4 min-h-[80px] text-sm leading-8 text-[#A7BDB5]">
+
+                  <p className="mt-3 min-h-[80px] text-sm leading-7 text-[#A7BDB5]">
                     {service.description}
                   </p>
 
                   {/* Features */}
-                  <div className="mt-6 space-y-3 border-t border-[#24443A] pt-6">
+
+                  <div className="mt-5 space-y-2.5 border-t border-[#24443A] pt-5">
                     {service.features.map((feature) => (
                       <div
                         key={feature}
                         className="flex items-center gap-3 text-sm text-[#A7BDB5]"
                       >
-                        <Check size={16} className="shrink-0 text-[#34D399]" />
+                        <Check size={15} className="shrink-0 text-[#34D399]" />
                         <span>{feature}</span>
                       </div>
                     ))}
                   </div>
 
                   {/* Discuss Link */}
+
                   <a
                     href="#contact"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] transition-all duration-300 hover:gap-4"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] transition-all duration-300 hover:gap-4"
                   >
                     {t.discuss}
-                    <ArrowUpRight size={17} />
+                    <ArrowUpRight size={16} />
                   </a>
                 </div>
               </motion.article>
@@ -270,34 +280,35 @@ export default function Services() {
         </div>
 
         {/* Bottom CTA */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative mt-16 overflow-hidden border border-[#24443A] bg-[#071A17] p-7 sm:p-10"
+          className="relative mt-12 overflow-hidden border border-[#24443A] bg-[#071A17] p-6 sm:p-8"
         >
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#10B981]/10 blur-[100px]" />
 
-          <div className="relative z-10 flex flex-col items-center justify-between gap-7 text-center sm:flex-row sm:text-left">
+          <div className="relative z-10 flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
             <div>
-              <h3 className="text-xl font-bold text-[#ECFDF5] sm:text-2xl">
+              <h3 className="text-lg font-bold text-[#ECFDF5] sm:text-xl">
                 {t.ctaTitle}
               </h3>
 
-              <p className="mt-3 max-w-xl text-sm leading-7 text-[#A7BDB5]">
+              <p className="mt-2 max-w-xl text-sm leading-7 text-[#A7BDB5]">
                 {t.ctaDescription}
               </p>
 
-              <p className="mt-4 text-xs text-[#34D399]">{t.note}</p>
+              <p className="mt-3 text-xs text-[#34D399]">{t.note}</p>
             </div>
 
             <a
               href="#contact"
-              className="inline-flex shrink-0 items-center gap-3 bg-[#10B981] px-7 py-4 text-sm font-bold text-[#071A17] transition-all duration-300 hover:bg-[#34D399] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)]"
+              className="inline-flex shrink-0 items-center gap-2.5 bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#071A17] transition-all duration-300 hover:bg-[#34D399] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)]"
             >
               {t.ctaButton}
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={17} />
             </a>
           </div>
         </motion.div>

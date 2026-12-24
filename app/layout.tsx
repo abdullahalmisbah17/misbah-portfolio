@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import FloatingWhatsApp from "@/components/portfolio/floating-whatsapp";
 import { LanguageProvider } from "@/components/portfolio/language-provider";
-import Navbar from "@/components/portfolio/navbar";
-import Footer from "@/components/portfolio/footer";
-import CustomCursor from "@/components/portfolio/custom-cursor";
-import FooterScrollButton from "@/components/portfolio/footer-scroll-button";
+
 export const metadata: Metadata = {
   title: "Abdullah Al Misbah | Full Stack Web Developer",
   description:
@@ -28,15 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <LanguageProvider>
-          <CustomCursor />
-          <Navbar />
-          {children}
-          <Footer />
-
-          <FooterScrollButton />
-          <FloatingWhatsApp />
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

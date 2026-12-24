@@ -93,7 +93,6 @@ export default function Hero() {
   const { language } = useLanguage();
 
   const currentLanguage = language === "bn" ? "bn" : "en";
-
   const t = content[currentLanguage];
 
   // ============================================
@@ -111,7 +110,6 @@ export default function Hero() {
 
     let mounted = true;
 
-    // Fetch profile from Supabase
     const fetchProfile = async () => {
       const { data, error } = await supabase
         .from("profiles")
@@ -150,10 +148,8 @@ export default function Hero() {
       }
     };
 
-    // Initial profile fetch
     fetchProfile();
 
-    // Subscribe to profile database changes
     const channel = supabase
       .channel("public-profile-realtime")
       .on(
@@ -172,7 +168,6 @@ export default function Hero() {
         console.log("PROFILE REALTIME STATUS:", status);
       });
 
-    // Cleanup
     return () => {
       mounted = false;
       supabase.removeChannel(channel);
@@ -198,12 +193,10 @@ export default function Hero() {
   // ============================================
 
   const roles = useMemo(() => {
-    // Bangla language
     if (currentLanguage === "bn") {
       return t.roles;
     }
 
-    // Database typing titles
     const databaseRoles = profile?.typing_titles?.filter(
       (role) => typeof role === "string" && role.trim() !== "",
     );
@@ -212,7 +205,6 @@ export default function Hero() {
       return databaseRoles;
     }
 
-    // Fallback roles
     const title = profile?.professional_title?.trim();
 
     if (!title) {
@@ -282,6 +274,7 @@ export default function Hero() {
 
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIndex, roles]);
+
   // ============================================
   // RESET ANIMATION WHEN LANGUAGE OR ROLE CHANGES
   // ============================================
@@ -293,6 +286,7 @@ export default function Hero() {
     setDisplayText("");
     setIsDeleting(false);
   }, [currentLanguage, profile?.professional_title, typingTitlesKey]);
+
   // ============================================
   // HERO UI
   // ============================================
@@ -300,7 +294,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-screen items-center overflow-hidden bg-[#071A17] pt-28"
+      className="relative isolate flex min-h-screen items-center overflow-hidden bg-[#071A17] pt-25"
     >
       {/* Background Grid */}
       <div className="grid-background pointer-events-none absolute inset-0 opacity-50" />
@@ -310,10 +304,9 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[#34D399]/10 blur-[140px]" />
 
-      <div className="site-container relative z-10 grid w-full items-center gap-14 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-        {/* ================================== */}
+      {/* Main Container */}
+      <div className="site-container relative z-10 grid w-full items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         {/* LEFT CONTENT */}
-        {/* ================================== */}
 
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -322,7 +315,7 @@ export default function Hero() {
           className="relative z-10"
         >
           {/* Availability */}
-          <div className="mb-8 inline-flex items-center gap-3 border border-[#24443A] bg-[#102923]/80 px-4 py-3">
+          <div className="mb-6 inline-flex items-center gap-3 border border-[#24443A] bg-[#102923]/80 px-4 py-3">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
               <span className="relative h-2.5 w-2.5 rounded-full bg-[#10B981]" />
@@ -352,7 +345,7 @@ export default function Hero() {
           </h1>
 
           {/* Developer Role */}
-          <div className="mt-7 flex min-h-[42px] items-center text-lg font-semibold text-[#34D399] sm:text-2xl">
+          <div className="mt-6 flex min-h-[42px] items-center text-lg font-semibold text-[#34D399] sm:text-2xl">
             <Code2 size={21} className="mr-3 shrink-0 text-[#10B981]" />
 
             <span className="inline-block whitespace-pre-wrap">
@@ -371,14 +364,14 @@ export default function Hero() {
           </div>
 
           {/* Description */}
-          <p className="mt-7 max-w-xl text-sm leading-8 text-[#A7BDB5] sm:text-base">
+          <p className="mt-6 max-w-xl text-sm leading-8 text-[#A7BDB5] sm:text-base">
             {currentLanguage === "en"
               ? profile?.short_bio || t.description
               : t.description}
           </p>
 
           {/* Location */}
-          <div className="mt-6 flex items-center gap-2 text-sm text-[#A7BDB5]">
+          <div className="mt-5 flex items-center gap-2 text-sm text-[#A7BDB5]">
             <MapPin size={17} className="text-[#10B981]" />
 
             <span>
@@ -389,7 +382,7 @@ export default function Hero() {
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-7 flex flex-wrap gap-4">
             <a
               href="#projects"
               className="group inline-flex items-center gap-3 bg-[#10B981] px-7 py-4 text-sm font-bold text-[#071A17] transition-all duration-300 hover:-translate-y-1 hover:bg-[#34D399] hover:shadow-[0_12px_35px_rgba(16,185,129,0.22)]"
@@ -411,7 +404,7 @@ export default function Hero() {
           </div>
 
           {/* Social Links */}
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <span className="mr-1 text-xs font-medium tracking-wide text-[#A7BDB5]">
               {t.follow}
             </span>
@@ -439,9 +432,7 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* ================================== */}
         {/* RIGHT PROFILE AREA */}
-        {/* ================================== */}
 
         <motion.div
           initial={{ opacity: 0, scale: 0.92, x: 25 }}

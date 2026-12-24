@@ -440,7 +440,6 @@ export default function Skills() {
   const isEnglish = language === "en";
 
   const [activeCategory, setActiveCategory] = useState<CategoryId>("frontend");
-
   const [selectedSkillId, setSelectedSkillId] = useState<string>("next");
 
   const currentCategory = categories.find(
@@ -470,20 +469,22 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#071A17] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#071A17] pt-3 pb-14 sm:pt-3 sm:pb-16"
     >
       {/* Background Glow */}
+
       <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-[#10B981]/10 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-20 h-80 w-80 rounded-full bg-[#10B981]/10 blur-[120px]" />
 
       <div className="container relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Heading */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-12 max-w-2xl text-center"
+          className="mx-auto mb-10 max-w-2xl text-center"
         >
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#10B981]/20 bg-[#102923] px-4 py-2 text-xs font-semibold tracking-[0.2em] text-[#34D399]">
             <Sparkles size={14} />
@@ -491,7 +492,7 @@ export default function Skills() {
           </span>
 
           <h2 className="text-3xl font-bold text-[#ECFDF5] sm:text-4xl md:text-5xl">
-            {isEnglish ? "Technical Skills" : "Technical Skills"}
+            Technical Skills
             <span className="text-[#10B981]">.</span>
           </h2>
 
@@ -503,7 +504,8 @@ export default function Skills() {
         </motion.div>
 
         {/* Category Filter */}
-        <div className="mb-10 flex flex-wrap justify-center gap-3">
+
+        <div className="mb-8 flex flex-wrap justify-center gap-3">
           {categories.map((category) => {
             const Icon = category.icon;
             const isActive = activeCategory === category.id;
@@ -528,6 +530,7 @@ export default function Skills() {
         </div>
 
         {/* Main Interactive Area */}
+
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -535,9 +538,10 @@ export default function Skills() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3 }}
-            className="grid gap-7 lg:grid-cols-[1.05fr_0.95fr]"
+            className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]"
           >
             {/* Technology Cards */}
+
             <div className="rounded-3xl border border-[#24443A] bg-[#102923]/60 p-5 sm:p-7">
               <div className="mb-6">
                 <h3 className="text-xl font-bold text-[#ECFDF5]">
@@ -608,6 +612,7 @@ export default function Skills() {
             </div>
 
             {/* Technology Details */}
+
             <div className="relative min-h-[360px] overflow-hidden rounded-3xl border border-[#24443A] bg-gradient-to-br from-[#102923] to-[#071A17] p-6 sm:p-8">
               <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#10B981]/10 blur-[90px]" />
 
@@ -674,12 +679,13 @@ export default function Skills() {
         </AnimatePresence>
 
         {/* Bottom Message */}
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-14 text-center"
+          className="mt-10 text-center"
         >
           <p className="inline-flex items-center gap-3 text-sm font-medium text-[#A7BDB5]">
             <span className="h-px w-8 bg-[#10B981]/50" />

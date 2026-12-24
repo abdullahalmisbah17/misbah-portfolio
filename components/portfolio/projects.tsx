@@ -2,9 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-
 import { AnimatePresence, motion } from "framer-motion";
-
 import {
   X,
   Github,
@@ -72,10 +70,7 @@ type DatabaseProject = {
 
 function normalizeText(value: unknown): BilingualText {
   if (typeof value === "string") {
-    return {
-      en: value,
-      bn: value,
-    };
+    return { en: value, bn: value };
   }
 
   if (value && typeof value === "object") {
@@ -97,10 +92,7 @@ function normalizeText(value: unknown): BilingualText {
     };
   }
 
-  return {
-    en: "",
-    bn: "",
-  };
+  return { en: "", bn: "" };
 }
 
 function normalizeFeatures(value: unknown): BilingualFeatures {
@@ -109,10 +101,7 @@ function normalizeFeatures(value: unknown): BilingualFeatures {
       (item): item is string => typeof item === "string",
     );
 
-    return {
-      en: features,
-      bn: features,
-    };
+    return { en: features, bn: features };
   }
 
   if (value && typeof value === "object") {
@@ -132,10 +121,7 @@ function normalizeFeatures(value: unknown): BilingualFeatures {
     };
   }
 
-  return {
-    en: [],
-    bn: [],
-  };
+  return { en: [], bn: [] };
 }
 
 function mapDatabaseProject(row: DatabaseProject): Project {
@@ -167,7 +153,6 @@ export default function Projects() {
   const { language } = useLanguage();
 
   const currentLanguage: Language = language === "bn" ? "bn" : "en";
-
   const isBangla = currentLanguage === "bn";
 
   const supabase = useMemo(() => createClient(), []);
@@ -193,33 +178,31 @@ export default function Projects() {
         .from("projects")
         .select(
           `
-            id,
-            image,
-            title,
-            category,
-            description,
-            technologies,
-            features,
-            github_url,
-            live_url,
-            demo,
-            featured,
-            sort_order
-          `,
+          id,
+          image,
+          title,
+          category,
+          description,
+          technologies,
+          features,
+          github_url,
+          live_url,
+          demo,
+          featured,
+          sort_order
+        `,
         )
         .eq("is_published", true)
         .order("sort_order", { ascending: true });
 
-      if (fetchError) {
-        throw fetchError;
-      }
+      if (fetchError) throw fetchError;
 
       const formattedProjects = (data ?? []).map((row) =>
         mapDatabaseProject(row as DatabaseProject),
       );
 
       setProjects(formattedProjects);
-    } catch (err) {
+    } catch {
       setError(
         isBangla
           ? "প্রজেক্ট লোড করা যায়নি। আবার চেষ্টা করুন।"
@@ -239,9 +222,7 @@ export default function Projects() {
   ========================================= */
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "All") {
-      return projects;
-    }
+    if (activeCategory === "All") return projects;
 
     return projects.filter((project) => project.category === activeCategory);
   }, [projects, activeCategory]);
@@ -297,13 +278,9 @@ export default function Projects() {
     : "A collection of projects I've built, combining thoughtful design, modern technologies, and real-world problem solving.";
 
   const viewProjectText = isBangla ? "প্রজেক্ট দেখুন" : "View Project";
-
   const technologiesText = isBangla ? "ব্যবহৃত প্রযুক্তি" : "Technologies Used";
-
   const featuresText = isBangla ? "প্রধান ফিচারসমূহ" : "Key Features";
-
   const githubText = isBangla ? "GitHub দেখুন" : "View GitHub";
-
   const liveDemoText = isBangla ? "Live Demo দেখুন" : "Live Demo";
 
   /* =========================================
@@ -311,24 +288,25 @@ export default function Projects() {
   ========================================= */
 
   return (
-    <section id="projects" className="relative overflow-hidden py-24 sm:py-28">
+    <section
+      id="projects"
+      className="relative overflow-hidden pt-3 pb-14 sm:pt-3 sm:pb-16"
+    >
       {/* Background Glow */}
 
       <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-emerald-500/[0.045] blur-[130px]" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* =====================================
-            SECTION HEADING - CENTER
-        ===================================== */}
+        {/* Section Heading */}
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mb-14 flex flex-col items-center text-center sm:mb-16"
+          className="mb-10 flex flex-col items-center text-center sm:mb-12"
         >
-          <p className="mb-4 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-emerald-400 sm:text-sm">
+          <p className="mb-3 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-emerald-400 sm:text-sm">
             <span className="h-px w-8 bg-emerald-400" />
 
             {isBangla ? "আমার কাজ" : "SELECTED WORK"}
@@ -341,12 +319,12 @@ export default function Projects() {
             <span className="text-emerald-400">.</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">
             {sectionDescription}
           </p>
 
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-zinc-500">
-            <span className="text-2xl font-semibold text-emerald-400">
+          <div className="mt-5 flex items-center justify-center gap-2 text-sm text-zinc-500">
+            <span className="text-xl font-semibold text-emerald-400">
               {String(projects.length).padStart(2, "0")}
             </span>
 
@@ -354,11 +332,9 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        {/* =====================================
-            CATEGORY FILTER - CENTER
-        ===================================== */}
+        {/* Category Filter */}
 
-        <div className="mb-12 flex flex-wrap items-center justify-center gap-2.5">
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-2.5">
           {categories.map((category) => {
             const isActive = activeCategory === category.value;
 
@@ -379,31 +355,23 @@ export default function Projects() {
           })}
         </div>
 
-        {/* =====================================
-            LOADING STATE
-        ===================================== */}
+        {/* Loading State */}
 
         {loading && (
-          <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((item) => (
               <div key={item} className="animate-pulse">
                 <div className="aspect-[16/10] rounded-xl bg-white/[0.06]" />
-
                 <div className="mt-5 h-3 w-24 rounded bg-white/[0.07]" />
-
                 <div className="mt-4 h-6 w-3/4 rounded bg-white/[0.07]" />
-
                 <div className="mt-3 h-4 w-full rounded bg-white/[0.05]" />
-
                 <div className="mt-2 h-4 w-2/3 rounded bg-white/[0.05]" />
               </div>
             ))}
           </div>
         )}
 
-        {/* =====================================
-            ERROR STATE 
-        ===================================== */}
+        {/* Error State */}
 
         {!loading && error && (
           <div className="rounded-2xl border border-red-500/20 bg-red-500/[0.04] px-6 py-12 text-center">
@@ -419,9 +387,7 @@ export default function Projects() {
           </div>
         )}
 
-        {/* =====================================
-            EMPTY STATE
-        ===================================== */}
+        {/* Empty State */}
 
         {!loading && !error && filteredProjects.length === 0 && (
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-16 text-center">
@@ -439,14 +405,12 @@ export default function Projects() {
           </div>
         )}
 
-        {/* =====================================
-            PROJECT GRID
-        ===================================== */}
+        {/* Project Grid */}
 
         {!loading && !error && filteredProjects.length > 0 && (
           <motion.div
             layout
-            className="grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
           >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
@@ -480,25 +444,17 @@ export default function Projects() {
                   {/* Project Information */}
 
                   <div className="pt-5">
-                    {/* Category */}
-
                     <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-emerald-400">
                       {project.category}
                     </p>
-
-                    {/* Title */}
 
                     <h3 className="text-xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-emerald-300 sm:text-2xl">
                       {project.title[currentLanguage]}
                     </h3>
 
-                    {/* Description */}
-
                     <p className="mt-3 line-clamp-3 text-sm leading-7 text-zinc-400">
                       {project.description[currentLanguage]}
                     </p>
-
-                    {/* Technologies */}
 
                     {project.technologies.length > 0 && (
                       <div className="mt-5 flex flex-wrap gap-x-2.5 gap-y-2">
@@ -519,12 +475,10 @@ export default function Projects() {
                       </div>
                     )}
 
-                    {/* View Project - Text Only */}
-
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="mt-6 border-b border-emerald-400/40 pb-1.5 text-sm font-medium text-emerald-300 transition-colors duration-300 hover:border-emerald-300 hover:text-emerald-200"
+                      className="mt-5 border-b border-emerald-400/40 pb-1.5 text-sm font-medium text-emerald-300 transition-colors duration-300 hover:border-emerald-300 hover:text-emerald-200"
                     >
                       {viewProjectText}
                     </button>
@@ -535,15 +489,13 @@ export default function Projects() {
           </motion.div>
         )}
 
-        {/* =====================================
-            BOTTOM NOTE
-        ===================================== */}
+        {/* Bottom Note / Footer */}
 
         {!loading && !error && projects.length > 0 && (
-          <div className="mt-20 flex flex-col items-center justify-center gap-3 border-t border-white/[0.07] pt-8 text-center">
-            <Code2 className="h-5 w-5 text-emerald-400" />
+          <div className="mt-14 flex flex-col items-center justify-center gap-2 border-t border-white/[0.07] pt-6 text-center">
+            <Code2 className="h-4 w-4 text-emerald-400" />
 
-            <p className="max-w-lg text-sm leading-7 text-zinc-500">
+            <p className="max-w-lg text-xs leading-6 text-zinc-500 sm:text-sm">
               {isBangla
                 ? "প্রতিটি প্রজেক্ট আমার শেখার ও উন্নতির যাত্রার একটি অংশ।"
                 : "Every project represents a step in my journey of learning and building."}
@@ -552,9 +504,7 @@ export default function Projects() {
         )}
       </div>
 
-      {/* =====================================
-          PROJECT DETAILS MODAL
-      ===================================== */}
+      {/* Project Details Modal */}
 
       <AnimatePresence>
         {selectedProject && (
@@ -570,21 +520,9 @@ export default function Projects() {
             }}
           >
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 30,
-                scale: 0.97,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 20,
-                scale: 0.97,
-              }}
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.97 }}
               transition={{ duration: 0.3 }}
               role="dialog"
               aria-modal="true"
@@ -642,7 +580,6 @@ export default function Projects() {
                             className="flex items-start gap-3 text-sm leading-6 text-zinc-400"
                           >
                             <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
-
                             {feature}
                           </li>
                         ),
@@ -683,7 +620,6 @@ export default function Projects() {
                       className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-white transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-emerald-300"
                     >
                       <Github className="h-4 w-4" />
-
                       {githubText}
                     </a>
                   )}
@@ -696,7 +632,6 @@ export default function Projects() {
                       className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-3 text-sm font-semibold text-[#07110c] transition hover:bg-emerald-300"
                     >
                       {liveDemoText}
-
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   )}

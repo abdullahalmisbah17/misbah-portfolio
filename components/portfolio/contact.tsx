@@ -24,42 +24,32 @@ const content = {
     title: "Let's Work Together",
     subtitle:
       "Have a project in mind or looking for a developer to bring your ideas to life? I'd love to hear from you.",
-
     connectTitle: "Let's Connect",
     connectDescription:
       "I'm always open to discussing new projects, creative ideas, and opportunities to be part of your vision.",
-
     email: "Email Address",
     phone: "Phone Number",
     location: "Location",
     whatsapp: "WhatsApp",
     whatsappValue: "Chat with me",
-
     socialTitle: "Find Me Online",
-
     formLabel: "SEND A MESSAGE",
     formTitle: "Tell Me About Your Project",
     formDescription:
       "Fill out the form below and I'll get back to you as soon as possible.",
-
     name: "Full Name",
     namePlaceholder: "Enter your full name",
-
     emailPlaceholder: "Enter your email address",
-
     subject: "Subject",
     subjectPlaceholder: "What would you like to discuss?",
-
     message: "Your Message",
     messagePlaceholder: "Tell me about your project, ideas, or requirements...",
-
     send: "Send Message",
     sending: "Sending Message...",
     success:
       "Your message has been sent successfully! I'll get back to you soon.",
     error: "Please complete all fields with a valid email address.",
     sendError: "Failed to send your message. Please try again later.",
-
     note: "Your ideas deserve a great digital experience.",
     footer: "Usually happy to discuss new opportunities.",
   },
@@ -69,48 +59,38 @@ const content = {
     title: "চলুন একসাথে কাজ করি",
     subtitle:
       "আপনার কোনো প্রজেক্টের পরিকল্পনা আছে অথবা আপনার আইডিয়াকে বাস্তবে রূপ দিতে একজন ডেভেলপার খুঁজছেন? আপনার কথা শুনতে ভালো লাগবে।",
-
     connectTitle: "যোগাযোগ করুন",
     connectDescription:
       "নতুন প্রজেক্ট, সৃজনশীল আইডিয়া এবং কাজের সুযোগ নিয়ে আলোচনা করতে আমি সবসময় আগ্রহী।",
-
     email: "ইমেইল ঠিকানা",
     phone: "ফোন নম্বর",
     location: "অবস্থান",
     whatsapp: "হোয়াটসঅ্যাপ",
     whatsappValue: "আমার সাথে চ্যাট করুন",
-
     socialTitle: "অনলাইনে আমাকে খুঁজুন",
-
     formLabel: "মেসেজ পাঠান",
     formTitle: "আপনার প্রজেক্ট সম্পর্কে বলুন",
     formDescription:
       "নিচের ফর্মটি পূরণ করুন। যত দ্রুত সম্ভব আপনার সাথে যোগাযোগ করব।",
-
     name: "আপনার পূর্ণ নাম",
     namePlaceholder: "আপনার নাম লিখুন",
-
     emailPlaceholder: "আপনার ইমেইল ঠিকানা লিখুন",
-
     subject: "বিষয়",
     subjectPlaceholder: "কী বিষয়ে আলোচনা করতে চান?",
-
     message: "আপনার মেসেজ",
     messagePlaceholder: "আপনার প্রজেক্ট, আইডিয়া অথবা প্রয়োজন সম্পর্কে লিখুন...",
-
     send: "মেসেজ পাঠান",
     sending: "মেসেজ পাঠানো হচ্ছে...",
     success: "আপনার মেসেজ সফলভাবে পাঠানো হয়েছে! শীঘ্রই আপনার সাথে যোগাযোগ করব।",
     error: "সঠিক ইমেইলসহ সব তথ্য পূরণ করুন।",
     sendError: "মেসেজ পাঠানো যায়নি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।",
-
     note: "আপনার আইডিয়ার জন্য তৈরি হোক দারুণ ডিজিটাল অভিজ্ঞতা।",
     footer: "নতুন কাজের সুযোগ নিয়ে আলোচনা করতে আগ্রহী।",
   },
 };
 
 const inputClass =
-  "w-full border border-[#24443A] bg-[#071A17] px-4 py-3.5 text-sm text-[#ECFDF5] outline-none transition-all duration-300 placeholder:text-[#6F8980] hover:border-[#34D399]/50 focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/10 disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full border border-[#24443A] bg-[#071A17] px-4 py-3 text-sm text-[#ECFDF5] outline-none transition-all duration-300 placeholder:text-[#6F8980] hover:border-[#34D399]/50 focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/10 disabled:cursor-not-allowed disabled:opacity-60";
 
 const labelClass = "mb-2 block text-sm font-medium text-[#ECFDF5]";
 
@@ -233,7 +213,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="section-padding relative overflow-hidden bg-[#071A17]"
+      className="relative overflow-hidden bg-[#071A17] pt-10 pb-14 sm:pt-12 sm:pb-16"
     >
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#10B981]/5 blur-[120px]" />
@@ -247,22 +227,22 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mb-16 max-w-2xl text-center"
+          className="mx-auto mb-12 max-w-2xl text-center"
         >
           <span className="section-label">{t.label}</span>
 
-          <h2 className="mt-5 text-3xl font-bold text-[#ECFDF5] sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold text-[#ECFDF5] sm:text-4xl md:text-5xl">
             {t.title}
             <span className="gradient-text">.</span>
           </h2>
 
-          <p className="mt-5 text-sm leading-8 text-[#A7BDB5] sm:text-base">
+          <p className="mt-4 text-sm leading-7 text-[#A7BDB5] sm:text-base">
             {t.subtitle}
           </p>
         </motion.div>
 
         {/* Main Contact Layout */}
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-5">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-5">
           {/* Left Side: Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -271,21 +251,21 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="flex flex-col lg:col-span-2"
           >
-            <div className="relative flex-1 border border-[#24443A] bg-[#102923]/50 p-6 sm:p-8">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center border border-[#10B981]/30 bg-[#183D32] text-[#34D399]">
-                <Sparkles size={26} />
+            <div className="relative flex-1 border border-[#24443A] bg-[#102923]/50 p-6 sm:p-7">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center border border-[#10B981]/30 bg-[#183D32] text-[#34D399]">
+                <Sparkles size={24} />
               </div>
 
               <h3 className="text-2xl font-bold text-[#ECFDF5]">
                 {t.connectTitle}
               </h3>
 
-              <p className="mt-4 text-sm leading-8 text-[#A7BDB5]">
+              <p className="mt-3 text-sm leading-7 text-[#A7BDB5]">
                 {t.connectDescription}
               </p>
 
               {/* Contact Details */}
-              <div className="mt-9 space-y-4">
+              <div className="mt-7 space-y-3">
                 {contactItems.map((item, index) => {
                   const Icon = item.icon;
 
@@ -293,10 +273,10 @@ export default function Contact() {
                     <motion.div
                       whileHover={{ x: 5 }}
                       transition={{ duration: 0.25 }}
-                      className="group flex items-center gap-4 border border-[#24443A] bg-[#071A17]/70 p-4 transition-all duration-300 hover:border-[#10B981]/70 hover:bg-[#183D32]/50"
+                      className="group flex items-center gap-3 border border-[#24443A] bg-[#071A17]/70 p-3.5 transition-all duration-300 hover:border-[#10B981]/70 hover:bg-[#183D32]/50"
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#10B981]/30 bg-[#183D32] text-[#34D399] transition-all duration-300 group-hover:bg-[#10B981] group-hover:text-[#071A17]">
-                        <Icon size={20} />
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#10B981]/30 bg-[#183D32] text-[#34D399] transition-all duration-300 group-hover:bg-[#10B981] group-hover:text-[#071A17]">
+                        <Icon size={19} />
                       </div>
 
                       <div className="min-w-0 flex-1">
@@ -338,8 +318,8 @@ export default function Contact() {
               </div>
 
               {/* Social Links */}
-              <div className="mt-9 border-t border-[#24443A] pt-7">
-                <h4 className="mb-5 text-sm font-bold text-[#ECFDF5]">
+              <div className="mt-7 border-t border-[#24443A] pt-6">
+                <h4 className="mb-4 text-sm font-bold text-[#ECFDF5]">
                   {t.socialTitle}
                 </h4>
 
@@ -350,9 +330,9 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="flex h-12 w-12 items-center justify-center border border-[#24443A] bg-[#071A17] text-[#A7BDB5] transition-all duration-300 hover:border-[#10B981] hover:text-[#34D399]"
+                    className="flex h-11 w-11 items-center justify-center border border-[#24443A] bg-[#071A17] text-[#A7BDB5] transition-all duration-300 hover:border-[#10B981] hover:text-[#34D399]"
                   >
-                    <Github size={21} />
+                    <Github size={20} />
                   </motion.a>
 
                   <motion.a
@@ -361,9 +341,9 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-12 w-12 items-center justify-center border border-[#24443A] bg-[#071A17] text-[#A7BDB5] transition-all duration-300 hover:border-[#10B981] hover:text-[#34D399]"
+                    className="flex h-11 w-11 items-center justify-center border border-[#24443A] bg-[#071A17] text-[#A7BDB5] transition-all duration-300 hover:border-[#10B981] hover:text-[#34D399]"
                   >
-                    <Linkedin size={21} />
+                    <Linkedin size={20} />
                   </motion.a>
                 </div>
               </div>
@@ -376,10 +356,10 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="border border-[#24443A] bg-[#102923]/60 p-6 sm:p-9 lg:col-span-3"
+            className="border border-[#24443A] bg-[#102923]/60 p-6 sm:p-8 lg:col-span-3"
           >
             {/* Form Heading */}
-            <div className="mb-8">
+            <div className="mb-6">
               <span className="text-xs font-bold tracking-[0.2em] text-[#34D399]">
                 {t.formLabel}
               </span>
@@ -388,15 +368,15 @@ export default function Contact() {
                 {t.formTitle}
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-[#A7BDB5]">
+              <p className="mt-2 text-sm leading-7 text-[#A7BDB5]">
                 {t.formDescription}
               </p>
             </div>
 
             {/* Contact Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name and Email */}
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className={labelClass}>
                     {t.name}
@@ -467,7 +447,7 @@ export default function Contact() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={6}
+                  rows={5}
                   maxLength={5000}
                   required
                   disabled={isSubmitting}
@@ -509,7 +489,7 @@ export default function Contact() {
                 whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
                 type="submit"
                 disabled={isSubmitting}
-                className="group inline-flex w-full items-center justify-center gap-3 bg-[#10B981] px-6 py-4 text-sm font-bold text-[#071A17] transition-all duration-300 hover:bg-[#34D399] hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="group inline-flex w-full items-center justify-center gap-3 bg-[#10B981] px-6 py-3.5 text-sm font-bold text-[#071A17] transition-all duration-300 hover:bg-[#34D399] hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? t.sending : t.send}
 
@@ -532,7 +512,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-12 text-center"
+          className="mt-10 text-center"
         >
           <p className="text-sm font-medium text-[#34D399]">{t.note}</p>
 
