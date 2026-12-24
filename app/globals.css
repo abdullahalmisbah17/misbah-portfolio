@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* =====================================
+   1. THEME VARIABLES
+===================================== */
+
+:root {
+  --background: #071a17;
+  --foreground: #ecfdf5;
+
+  --surface: #102923;
+  --surface-light: #183d32;
+
+  --primary: #10b981;
+  --primary-light: #34d399;
+
+  --muted: #a7bdb5;
+  --border: #24443a;
+}
+
+/* =====================================
+   2. BASE STYLES
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+} */
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background-color: var(--background);
+  color: var(--foreground);
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--background);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =====================================
+   3. SITE CONTAINER
+===================================== */
+
+.site-container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* =====================================
+   4. SECTION SPACING
+===================================== */
+
+.section-padding {
+  padding-block: 110px;
+}
+
+/* =====================================
+   5. SECTION LABEL
+===================================== */
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--primary-light);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--primary);
+}
+
+/* =====================================
+   6. GRADIENT TEXT
+===================================== */
+
+.gradient-text {
+  background: linear-gradient(110deg, #10b981, #a7f3d0);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =====================================
+   7. GLOW EFFECT
+===================================== */
+
+.glow {
+  box-shadow: 0 0 35px rgba(16, 185, 129, 0.13);
+}
+
+/* =====================================
+   8. GRID BACKGROUND
+===================================== */
+
+.grid-background {
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+}
+
+/* =====================================
+   9. SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071a17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24443a;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* =====================================
+   10. CUSTOM CURSOR
+===================================== */
+
+.portfolio-cursor-ring,
+.portfolio-cursor-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.portfolio-cursor-ring.visible,
+.portfolio-cursor-dot.visible {
+  opacity: 1;
+}
+
+.portfolio-cursor-ring {
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid rgba(52, 211, 153, 0.8);
+
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.portfolio-cursor-ring.hovering {
+  width: 55px;
+  height: 55px;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.portfolio-cursor-dot {
+  width: 6px;
+  height: 6px;
+
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+
+  transition: opacity 0.2s ease;
+}
+
+/* =====================================
+   11. RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .site-container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .section-padding {
+    padding-block: 75px;
+  }
+}
+
+/* =====================================
+   12. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.technology-marquee-section {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid #24443a;
+  border-bottom: 1px solid #24443a;
+  background: #071a17;
+  padding: 22px 0;
+}
+
+.technology-marquee-button {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  animation: technology-marquee-scroll 38s linear infinite;
+}
+
+.technology-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+}
+
+.technology-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+  color: #a7bdb5;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.technology-marquee-item:hover {
+  color: #34d399;
+}
+
+.technology-marquee-dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.technology-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes technology-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* =========================================
+   PROJECT FULL PAGE SCREENSHOT SCROLL
+========================================= */
+
+.project-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #071a17;
+  cursor: pointer;
+
+  /* Allows image to calculate preview height */
+  container-type: size;
+}
+
+.project-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: top center;
+
+  transform: translateY(0);
+  transition: transform 0.7s ease;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Full page scroll on hover */
+.project-preview:hover .project-preview-image {
+  transform: translateY(calc(100cqh - 100%));
+  transition: transform 8s linear;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-image,
+  .project-preview:hover .project-preview-image {
+    transition: none;
+  }
+}
